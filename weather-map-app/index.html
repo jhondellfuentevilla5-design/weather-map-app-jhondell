@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather & Map App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <div class="bg-animated">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <i class="fa-solid fa-cloud-sun header-icon"></i>
+      <h1>Weather & Map</h1>
+      <p class="subtitle">Search any city to get live weather</p>
+    </div>
+
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input
+        type="text"
+        id="cityInput"
+        placeholder="Enter city name..."
+        aria-label="City name"
+        autocomplete="off"
+      />
+      <button id="searchBtn">
+        <span id="btnText">Search</span>
+        <i id="btnSpinner" class="fa-solid fa-spinner fa-spin hidden"></i>
+      </button>
+    </div>
+
+    <div id="errorMsg" class="error hidden" role="alert">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      <span id="errorText"></span>
+    </div>
+
+    <div id="weatherCard" class="weather-card hidden">
+      <div class="weather-top">
+        <div class="weather-icon-wrap">
+          <i id="weatherIcon" class="fa-solid fa-sun weather-icon"></i>
+        </div>
+        <div class="weather-info">
+          <h2 id="cityName"></h2>
+          <p id="description"></p>
+        </div>
+      </div>
+      <div class="weather-stats">
+        <div class="stat">
+          <i class="fa-solid fa-temperature-half"></i>
+          <span id="temperature"></span>
+        </div>
+        <div class="stat">
+          <i class="fa-solid fa-wind"></i>
+          <span id="windSpeed"></span>
+        </div>
+        <div class="stat">
+          <i class="fa-solid fa-location-dot"></i>
+          <span id="coords"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-wrapper">
+      <div id="map"></div>
+      <p class="map-hint hidden" id="mapHint">
+        <i class="fa-solid fa-circle-info"></i> Click anywhere on the map to search that location
+      </p>
+    </div>
+  </div>
+
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDC7jJfgpwDI4SU8CmxD3OUsgIJ_OXpnl8&callback=initMap" async defer></script>
+  <script src="script.js"></script>
+</body>
+</html>
